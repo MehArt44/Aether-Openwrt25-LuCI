@@ -1,9 +1,8 @@
-
 # Aether برای OpenWrt — نصب‌کننده و پنل LuCI
 
 یک اسکریپت نصب تک‌فایلی که **هسته Aether** (کلاینت WARP / MASQUE) را همراه با یک **پنل گرافیکی در LuCI** روی روتر OpenWrt نصب می‌کند. بعد از نصب، از مسیر **VPN ← Aether** در LuCI می‌توانید همه‌چیز را بدون تایپ دستور مدیریت کنید: پروکسی، تونل کل روتر، تونل فقط برای چند دستگاه، Kill Switch، محافظت DNS، تست و عیب‌یابی.
 
-> فایل نصب‌کننده: `Aether_v2_5_0_Openwrt25.sh`
+> فایل نصب‌کننده: [`Aether-install-Openwrt25-LuCI.sh`](https://github.com/MehArt44/Aether-Openwrt25-LuCI/releases/download/v2.5.0/Aether-install-Openwrt25-LuCI.sh)
 > هسته Aether از ریلیزهای رسمی `github.com/CluvexStudio/Aether` دانلود می‌شود.
 
 ---
@@ -22,13 +21,12 @@
 10. [آموزش بخش‌های پنل](#آموزش-بخشهای-پنل)
 11. [Kill Switch چیست؟](#kill-switch-چیست)
 12. [صفحه WARP Keys](#صفحه-warp-keys)
-13. [دستورات خط فرمان](#دستورات-خط-فرمان)
-14. [پورت‌ها و مقادیر پیش‌فرض](#پورتها-و-مقادیر-پیشفرض)
-15. [به‌روزرسانی، پشتیبان‌گیری و ارتقای فریمویر](#بهروزرسانی-پشتیبانگیری-و-ارتقای-فریمویر)
-16. [حذف](#حذف)
-17. [عیب‌یابی](#عیبیابی)
-18. [نکات امنیتی](#نکات-امنیتی)
-19. [مجوز و منابع](#مجوز-و-منابع)
+13. [پورت‌ها و مقادیر پیش‌فرض](#پورتها-و-مقادیر-پیشفرض)
+14. [به‌روزرسانی، پشتیبان‌گیری و ارتقای فریمویر](#بهروزرسانی-پشتیبانگیری-و-ارتقای-فریمویر)
+15. [حذف](#حذف)
+16. [عیب‌یابی](#عیبیابی)
+17. [نکات امنیتی](#نکات-امنیتی)
+18. [مجوز و منابع](#مجوز-و-منابع)
 
 ---
 
@@ -73,23 +71,30 @@
 
 ---
 
-## نصب سریع
+## 🚀 نصب سریع (Installation)
 
-۱. فایل را به روتر منتقل کنید (از کامپیوتر خودتان):
+برای نصب سریع، از طریق نرم‌افزارهای SSH (مانند MobaXterm، PuTTY یا Terminal) با دسترسی **root** به روتر وصل شوید و یکی از دو روش زیر را اجرا کنید.
 
-```sh
-scp Aether_v2_5_0_Openwrt25.sh root@192.168.1.1:/tmp/
-```
-
-۲. وارد روتر شوید و اجرا کنید:
+**ابتدا (برای هر دو روش):**
 
 ```sh
-ssh root@192.168.1.1
-sh /tmp/Aether_v2_5_0_Openwrt25.sh
+apk update && apk add tcpdump curl
 ```
 
-۳. بعد از پایان نصب، LuCI را باز کنید: **VPN ← Aether**
-(معمولاً `http://192.168.1.1/cgi-bin/luci`؛ روی بعضی فریمویرهای GL.iNet پورت `8080`. صفحه اصلی GL.iNet را با LuCI اشتباه نگیرید.)
+**روش اول — با wget:**
+
+```sh
+wget -O /tmp/Aether-install-Openwrt25-LuCI.sh https://github.com/MehArt44/Aether-Openwrt25-LuCI/releases/download/v2.5.0/Aether-install-Openwrt25-LuCI.sh && sh /tmp/Aether-install-Openwrt25-LuCI.sh
+```
+
+**روش دوم — با curl:**
+
+```sh
+curl -fsSL https://github.com/MehArt44/Aether-Openwrt25-LuCI/releases/download/v2.5.0/Aether-install-Openwrt25-LuCI.sh -o /tmp/Aether-install-Openwrt25-LuCI.sh && sh /tmp/Aether-install-Openwrt25-LuCI.sh
+```
+
+پس از پایان نصب، صفحه LuCI را با **Ctrl+F5** تازه کنید و به **VPN ← Aether** بروید.
+(معمولاً `http://192.168.1.1/cgi-bin/luci`؛ روی بعضی فریمویرهای GL.iNet پورت `8080`.)
 
 > نصب مجدد روی نسخه قبلی، **تنظیمات شما را حفظ می‌کند** و در صورت وجود هسته جدیدتر آن را آپدیت می‌کند.
 
@@ -98,7 +103,7 @@ sh /tmp/Aether_v2_5_0_Openwrt25.sh
 ## گزینه‌های نصب‌کننده
 
 ```sh
-sh Aether_v2_5_0_Openwrt25.sh [گزینه]
+sh Aether-install-Openwrt25-LuCI.sh [گزینه]
 ```
 
 | گزینه | کاربرد |
@@ -138,15 +143,15 @@ sh Aether_v2_5_0_Openwrt25.sh [گزینه]
 ۲. هر دو فایل را به `/tmp` روتر بفرستید و اجرا کنید:
 
 ```sh
-sh Aether_v2_5_0_Openwrt25.sh --core /tmp/aether-linux-aarch64-musl.tar.gz
+sh Aether-install-Openwrt25-LuCI.sh --core /tmp/aether-linux-aarch64-musl.tar.gz
 # یا
-AETHER_CORE_FILE=/tmp/aether-linux-aarch64-musl.tar.gz sh Aether_v2_5_0_Openwrt25.sh
+AETHER_CORE_FILE=/tmp/aether-linux-aarch64-musl.tar.gz sh Aether-install-Openwrt25-LuCI.sh
 ```
 
 اگر Mirror شخصی دارید:
 
 ```sh
-AETHER_CORE_URL=https://mirror.example/aether sh Aether_v2_5_0_Openwrt25.sh
+AETHER_CORE_URL=https://mirror.example/aether sh Aether-install-Openwrt25-LuCI.sh
 ```
 
 > اگر فایل `.sha256` موجود نباشد، نصب متوقف می‌شود، مگر اینکه عمداً `AETHER_ALLOW_NO_SHA=1` بدهید.
@@ -176,7 +181,7 @@ AETHER_CORE_URL=https://mirror.example/aether sh Aether_v2_5_0_Openwrt25.sh
 | `/usr/bin/aether` | هسته Aether |
 | `/usr/bin/aether.prev` | نسخه قبلی هسته (برای بازگشت) |
 | `/usr/bin/aether-helper` | موتور اصلی: سرپرست (supervisor)، مسیریابی، فایروال، بررسی سلامت |
-| `/usr/bin/aether-fulltest` | مجموعه تست کامل (قابل اجرا از شل) |
+| `/usr/bin/aether-fulltest` | مجموعه تست کامل (پنل از آن استفاده می‌کند) |
 | `/etc/init.d/aether` | سرویس اصلی (procd) |
 | `/etc/init.d/aether-guard` | نگهبان بوت: Kill Switch را زود در بوت لود می‌کند |
 | `/etc/hotplug.d/iface/95-aether` | بعد از بالا آمدن هر اینترفیس، مسیرها را دوباره اعمال می‌کند |
@@ -199,7 +204,7 @@ AETHER_CORE_URL=https://mirror.example/aether sh Aether_v2_5_0_Openwrt25.sh
 2. اگر می‌خواهید کل روتر از تونل عبور کند، **Router TUN** (یا **TUN + proxy**) را انتخاب کنید. Kill Switch هم فعال می‌شود و زود در بوت لود می‌شود.
 3. **Run all tests** را بزنید. قوانین IPv4/IPv6، DNS و نتیجه UDP را قبل از اتکا به اتصال بررسی کنید.
 4. در پایین صفحه، بخش **Diagnostics** سریع‌ترین روشی را که روی شبکه شما کار می‌کند پیدا می‌کند.
-5. اگر اتصال از دست رفت: دکمه **Stop** پنل، تونل، مسیرها، زون فایروال و Kill Switch را یک‌جا پاک می‌کند. از شل: `aether-helper stop`
+5. اگر اتصال از دست رفت: دکمه **Stop** پنل، تونل، مسیرها، زون فایروال و Kill Switch را یک‌جا پاک می‌کند.
 
 ---
 
@@ -474,10 +479,10 @@ AETHER_CORE_URL=https://mirror.example/aether sh Aether_v2_5_0_Openwrt25.sh
 نکات مهم:
 
 - فقط در حالت‌های **TUN** عمل می‌کند و فقط اگر سرویس **Run at boot** فعال باشد، در بوت زود لود می‌شود.
-- «Stop soft» (توقف سرویس) Kill Switch را **عمداً** نگه می‌دارد. دکمه **Stop** پنل یا `aether-helper stop` آن را کامل حذف می‌کند.
+- «Stop soft» (توقف سرویس) Kill Switch را **عمداً** نگه می‌دارد. دکمه **Stop** پنل آن را کامل حذف می‌کند.
 - مقصدها و دستگاه‌های Bypass از Kill Switch مستثنا هستند.
 - «Also protect the router itself» ترافیک خود روتر را هم می‌بندد.
-- اگر اینترنت از دست رفت و نمی‌دانید چرا، اول `aether-helper stop` را اجرا کنید.
+- اگر اینترنت از دست رفت و نمی‌دانید چرا، اول دکمه **Stop** پنل را بزنید.
 
 ---
 
@@ -491,61 +496,6 @@ AETHER_CORE_URL=https://mirror.example/aether sh Aether_v2_5_0_Openwrt25.sh
 - در صورت شکست ثبت‌نام، فایل‌های کلید قبلی برگردانده می‌شوند.
 - آدرس API، نام سرور، ECH و تکه‌تکه کردن ClientHello برای شبکه‌هایی که نام API وارپ را فیلتر می‌کنند، قابل تنظیم است.
 - کلیدها **محرمانه** هستند؛ آن‌ها را جایی منتشر نکنید.
-
----
-
-## دستورات خط فرمان
-
-بیشتر کارها از پنل انجام می‌شود، اما می‌توانید از شل هم استفاده کنید.
-
-### `aether-helper`
-
-| دستور | کار |
-| --- | --- |
-| `aether-helper start` / `restart` | شروع یا ری‌استارت |
-| `aether-helper stop` | توقف کامل و حذف تونل، مسیرها، فایروال و Kill Switch |
-| `aether-helper status` | وضعیت |
-| `aether-helper get` / `set K=V ...` | خواندن و نوشتن تنظیمات |
-| `aether-helper validate` | اعتبارسنجی تنظیمات |
-| `aether-helper log [N]` / `clearlog` | نمایش و پاک کردن لاگ |
-| `aether-helper diag` / `selftest` / `test` / `realip` | بررسی‌ها و تست‌ها |
-| `aether-helper dnsleak` | تست نشت DNS |
-| `aether-helper export` | گزارش کامل برای ارسال به پشتیبانی |
-| `aether-helper args` / `env` / `features` | آرگومان‌های هسته، محیط، قابلیت‌های هسته |
-| `aether-helper nft-dump` / `hev-dump` | خروجی قوانین nftables و پیکربندی hev (عیب‌یابی) |
-| `aether-helper guard-up` / `guard-down` | بارگذاری/حذف دستی Kill Switch |
-| `aether-helper cleanup-soft` / `cleanup-full` | پاکسازی نرم/کامل |
-| `aether-helper identity-backup` / `identity-restore [DIR]` / `reset-identity` | مدیریت هویت WARP |
-| `aether-helper core-check` / `core-update` | بررسی/آپدیت هسته |
-| `aether-helper scan` / `probe` / `ep-*` / `sni-*` / `cdn-auto-*` / `autotest-*` / `warp-*` | ابزارهای اسکن، تست و مدیریت کلید (بیشتر برای استفاده داخلی پنل) |
-
-### `aether-fulltest`
-
-```sh
-aether-fulltest --help
-```
-
-| گزینه | کار |
-| --- | --- |
-| *(بدون گزینه)* | تست‌های پایه |
-| `--matrix` | MASQUE روی H3/H2، WG، gool، mim، gool-classic |
-| `--sni` | تغییرات SNI + تست کل فهرست |
-| `--snilist` | فقط تست کامل فهرست SNI |
-| `--endpoint` | Endpointهای دستی، quick-reconnect و اسکن کامل Endpoint |
-| `--epscan` | فقط اسکن کامل Endpoint |
-| `--extras` | Tor و Psiphon (نیاز به پوشه `pt/`) |
-| `--chained` | ترکیب‌های زنجیره‌ای (gool+tor، mim+psiphon، ...) |
-| `--best` | همه حالت‌ها با بهترین SNI / CDN / Endpoint |
-| `--tun` | حالت TUN، Kill Switch و پاکسازی |
-| `--all` | همه موارد بالا |
-| `--static` | فقط بررسی‌های خواندنی (فایل‌ها، فلگ‌ها، وابستگی‌ها)؛ هیچ چیزی را تغییر نمی‌دهد |
-| `--wait N` | ثانیه‌های انتظار برای هر اتصال (۱۵ تا ۱۸۰۰؛ پیش‌فرض ۹۰) |
-| `--wd N` | واچ‌داگ بازگشت فقط برای بخش TUN (۶۰ تا ۷۲۰۰؛ پیش‌فرض ۹۰۰) |
-| `--keep-peer` | Endpoint ذخیره‌شده شما حفظ شود |
-| `--no-early` | توقف زودهنگام یک تست وقتی سرور مرتب connect-ip را رد می‌کند، انجام نشود |
-| `--reset-identity` | از هویت پشتیبان بگیر و قبل از تست‌های MASQUE هویت تازه ثبت کن |
-| `--only NAME` | فقط یک مورد، مثلاً `--only wireguard --wait 300` |
-| `--bg` / `--status` / `--report` / `--stop` | اجرای پس‌زمینه و کنترل آن (پنل از این‌ها استفاده می‌کند) |
 
 ---
 
@@ -571,7 +521,7 @@ aether-fulltest --help
 
 ## به‌روزرسانی، پشتیبان‌گیری و ارتقای فریمویر
 
-- **آپدیت هسته:** از پنل (Maintenance ← Aether core) یا `sh Aether_v2_5_0_Openwrt25.sh --update-core`
+- **آپدیت هسته:** از پنل (Maintenance ← Aether core) یا `sh Aether-install-Openwrt25-LuCI.sh --update-core`
 - **آپدیت پنل:** نسخه جدید اسکریپت را دوباره اجرا کنید؛ تنظیمات حفظ می‌شود.
 - **پشتیبان فایل‌های پنل:** `/etc/aether-panel-backup`
 - **بازگشت به هسته قبلی:** `/usr/bin/aether.prev`
@@ -584,10 +534,10 @@ aether-fulltest --help
 
 ```sh
 # حذف پنل و سرویس‌ها؛ هسته، هویت و تنظیمات می‌مانند
-sh Aether_v2_5_0_Openwrt25.sh --uninstall
+sh Aether-install-Openwrt25-LuCI.sh --uninstall
 
 # حذف همه‌چیز، شامل تنظیمات و هویت (فایل اجرایی هسته می‌ماند)
-sh Aether_v2_5_0_Openwrt25.sh --purge
+sh Aether-install-Openwrt25-LuCI.sh --purge
 ```
 
 هر دو ابتدا تونل، مسیرها، فایروال و Kill Switch را پاک می‌کنند.
@@ -606,14 +556,14 @@ sh Aether_v2_5_0_Openwrt25.sh --purge
 | `hev-socks5-tunnel is not in your package feed` | فایل اجرایی استاتیک را از ریلیزهای `heiher/hev-socks5-tunnel` در `/usr/bin/hev-socks5-tunnel` بگذارید. |
 | Psiphon یا Tor کار نمی‌کند | `psiphon-tunnel-core` در `/usr/lib/aether/pt/` نیست. `--update-core` را اجرا کنید. |
 | پنل در LuCI دیده نمی‌شود | از LuCI خارج و دوباره وارد شوید؛ آدرس را از صفحه اصلی GL.iNet نگیرید. |
-| اینترنت بعد از فعال کردن TUN قطع شد | `aether-helper stop` را در شل اجرا کنید (یا دکمه Stop پنل). سپس لاگ و تنظیمات را بررسی کنید. |
+| اینترنت بعد از فعال کردن TUN قطع شد | دکمه **Stop** پنل را بزنید. سپس لاگ و تنظیمات را بررسی کنید. |
 | HTTP/3 قطع و وصل می‌شود | احتمالاً UDP شبکه محدود است. به HTTP/2، یا opener را روی `STUN` بگذارید. |
 | DNS نشت می‌کند | حالت TUN و DNS mode (`Redirect` یا `Mapped DNS`) را فعال کنید؛ سپس DNS Leak Test را اجرا کنید. |
 | اسکن Endpoint/SNI نتیجه عجیب می‌دهد | قبل از اسکن، سرویس Aether را Stop کنید. |
 | WireGuard وصل نمی‌شود | آدرس‌های Endpoint را اسکن کنید؛ یا روی MASQUE/HTTP2 برگردید. |
 | کلید جدید نمی‌گیرد | سرویس را متوقف کنید؛ API وارپ ممکن است فیلتر باشد، گزینه‌های API address/ECH/Fragment را در صفحه WARP Keys امتحان کنید. |
 
-اگر باز هم مشکل داشتید، `aether-helper export` را اجرا کنید و خروجی را (**بعد از حذف کلیدها و اطلاعات خصوصی**) همراه با Issue ارسال کنید.
+اگر باز هم مشکل داشتید، در پنل از Diagnostics ← **Export report** گزارش بگیرید و آن را (**بعد از حذف کلیدها و اطلاعات خصوصی**) همراه با Issue ارسال کنید.
 
 ---
 
@@ -629,10 +579,13 @@ sh Aether_v2_5_0_Openwrt25.sh --purge
 
 ---
 
-## مجوز و منابع
-
-- **هسته Aether:** ریلیزهای `github.com/CluvexStudio/Aether`
+## مجوز 
+ - ** با تشکر از    CluvexStudio  و patterniha
+- ** هسته Aether:** ریلیزهای `github.com/CluvexStudio/Aether`
+- ** هسته Aether:** ریلیزهای `https://github.com/patterniha/PattN`
+- ** با تشکر از    CluvexStudio  و patterniha
 - **hev-socks5-tunnel:** `github.com/heiher/hev-socks5-tunnel`
-- **مجوز این مخزن:** *(مجوز پروژه خود را اینجا بنویسید، مثلاً MIT)*
 
-> این پروژه یک ابزار شبکه است. استفاده از آن باید مطابق قوانین کشور و شبکه‌ای باشد که در آن قرار دارید؛ مسئولیت استفاده بر عهده کاربر است.
+- **این پروژه (پنل LuCI):** `github.com/MehArt44/Aether-Openwrt25-LuCI`
+
+
