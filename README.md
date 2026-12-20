@@ -1,6 +1,3 @@
-# Aether-Openwrt25-LuCI
-
-
 
 # Aether برای OpenWrt — نصب‌کننده و پنل LuCI
 
