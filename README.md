@@ -582,9 +582,9 @@ sh Aether-install-Openwrt25-LuCI.sh --purge
 ## مجوز 
  - ** با تشکر از    CluvexStudio  و patterniha
 - ** هسته Aether:** ریلیزهای `github.com/CluvexStudio/Aether`
-- ** هسته Aether:** ریلیزهای `https://github.com/patterniha/PattN`
+- ** ه pattNه `https://github.com/patterniha/PattN`
 
-- **hev-socks5-tunnel:** `github.com/heiher/hev-socks5-tunnel`
+- ** هhev-socks5-tunnel:** `github.com/heiher/hev-socks5-tunnel`
 
 - **این پروژه (پنل LuCI):** `github.com/MehArt44/Aether-Openwrt25-LuCI`
 
