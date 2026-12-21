@@ -2,6 +2,13 @@
 
 یک اسکریپت نصب تک‌فایلی که **هسته Aether** (کلاینت WARP / MASQUE) را همراه با یک **پنل گرافیکی در LuCI** روی روتر OpenWrt نصب می‌کند. بعد از نصب، از مسیر **VPN ← Aether** در LuCI می‌توانید همه‌چیز را بدون تایپ دستور مدیریت کنید: پروکسی، تونل کل روتر، تونل فقط برای چند دستگاه، Kill Switch، محافظت DNS، تست و عیب‌یابی.
 
+محیط اپلیکیشن 
+
+<img width="1622" height="1915" alt="Aether-Openwrt25-LuCI" src="https://github.com/user-attachments/assets/29d1047b-e470-4415-820c-69f6c19e02e2" />
+
+
+
+
 > فایل نصب‌کننده: [`Aether-install-Openwrt25-LuCI.sh`](https://github.com/MehArt44/Aether-Openwrt25-LuCI/releases/download/v2.5.0/Aether-install-Openwrt25-LuCI.sh)
 > هسته Aether از ریلیزهای رسمی `github.com/CluvexStudio/Aether` دانلود می‌شود.
 
@@ -86,7 +93,7 @@ apk update && apk add tcpdump curl
 ```sh
 wget -O /tmp/Aether-install-Openwrt25-LuCI.sh https://github.com/MehArt44/Aether-Openwrt25-LuCI/releases/download/v2.5.0/Aether-install-Openwrt25-LuCI.sh && sh /tmp/Aether-install-Openwrt25-LuCI.sh
 ```
-
+ ✅ پیشنهادی 
 **روش دوم — با curl:**
 
 ```sh
