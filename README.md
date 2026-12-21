@@ -14,6 +14,37 @@
 
 ---
 
+
+## 🚀 نصب سریع (Installation)
+
+برای نصب سریع، از طریق نرم‌افزارهای SSH (مانند MobaXterm، PuTTY یا Terminal) با دسترسی **root** به روتر وصل شوید و یکی از دو روش زیر را اجرا کنید.
+
+**ابتدا (برای هر دو روش):**
+
+```sh
+apk update && apk add tcpdump curl
+```
+
+**روش اول — با wget:**
+
+```sh
+wget -O /tmp/Aether-install-Openwrt25-LuCI.sh https://github.com/MehArt44/Aether-Openwrt25-LuCI/releases/download/v2.5.0/Aether-install-Openwrt25-LuCI.sh && sh /tmp/Aether-install-Openwrt25-LuCI.sh
+```
+ ✅ پیشنهادی 
+**روش دوم — با curl:**
+
+```sh
+curl -fsSL https://github.com/MehArt44/Aether-Openwrt25-LuCI/releases/download/v2.5.0/Aether-install-Openwrt25-LuCI.sh -o /tmp/Aether-install-Openwrt25-LuCI.sh && sh /tmp/Aether-install-Openwrt25-LuCI.sh
+```
+
+پس از پایان نصب، صفحه LuCI را با **Ctrl+F5** تازه کنید و به **VPN ← Aether** بروید.
+
+
+> نصب مجدد روی نسخه قبلی، **تنظیمات شما را حفظ می‌کند** و در صورت وجود هسته جدیدتر آن را آپدیت می‌کند
+
+
+
+
 ## فهرست
 
 1. [امکانات](#امکانات)
@@ -77,33 +108,7 @@
 **اختیاری:** `curl` (برای تست‌ها و بررسی سلامت؛ در صورت نبود نصب می‌شود) و `tcpdump` (برای دیدن اینکه چه چیزی واقعاً روی سیم می‌رود).
 
 ---
-
-## 🚀 نصب سریع (Installation)
-
-برای نصب سریع، از طریق نرم‌افزارهای SSH (مانند MobaXterm، PuTTY یا Terminal) با دسترسی **root** به روتر وصل شوید و یکی از دو روش زیر را اجرا کنید.
-
-**ابتدا (برای هر دو روش):**
-
-```sh
-apk update && apk add tcpdump curl
-```
-
-**روش اول — با wget:**
-
-```sh
-wget -O /tmp/Aether-install-Openwrt25-LuCI.sh https://github.com/MehArt44/Aether-Openwrt25-LuCI/releases/download/v2.5.0/Aether-install-Openwrt25-LuCI.sh && sh /tmp/Aether-install-Openwrt25-LuCI.sh
-```
- ✅ پیشنهادی 
-**روش دوم — با curl:**
-
-```sh
-curl -fsSL https://github.com/MehArt44/Aether-Openwrt25-LuCI/releases/download/v2.5.0/Aether-install-Openwrt25-LuCI.sh -o /tmp/Aether-install-Openwrt25-LuCI.sh && sh /tmp/Aether-install-Openwrt25-LuCI.sh
-```
-
-پس از پایان نصب، صفحه LuCI را با **Ctrl+F5** تازه کنید و به **VPN ← Aether** بروید.
-(معمولاً `http://192.168.1.1/cgi-bin/luci`؛ روی بعضی فریمویرهای GL.iNet پورت `8080`.)
-
-> نصب مجدد روی نسخه قبلی، **تنظیمات شما را حفظ می‌کند** و در صورت وجود هسته جدیدتر آن را آپدیت می‌کند.
+.
 
 ---
 
